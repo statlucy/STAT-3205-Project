@@ -1,0 +1,10 @@
+# Downloaded source data and derived database
+data/raw/
+data/processed/*.sqlite
+data/processed/download_manifest.json
+
+# Python environment and generated cache files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

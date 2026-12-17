@@ -1,0 +1,48 @@
+digraph StormEventsERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.7, ranksep=1.0, bgcolor="white"];
+  node [shape=plain, fontname="Arial"];
+  edge [color="#4B5563", penwidth=1.4];
+
+  states [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1F4E79">
+      <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>states</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> state_name</TD></TR><TR><TD ALIGN="LEFT">state_fips</TD></TR>
+      <TR><TD ALIGN="LEFT">jurisdiction_type</TD></TR><TR><TD ALIGN="LEFT">census_region</TD></TR>
+    </TABLE>>];
+  event_types [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1F4E79">
+      <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>event_types</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> event_type</TD></TR>
+    </TABLE>>];
+  episodes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1F4E79">
+      <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>episodes</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> episode_id</TD></TR><TR><TD ALIGN="LEFT">episode_narrative</TD></TR>
+    </TABLE>>];
+  events [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#0F766E">
+      <TR><TD BGCOLOR="#0F766E"><FONT COLOR="white"><B>events</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> event_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> episode_id</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> state_name</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> event_type</TD></TR>
+      <TR><TD ALIGN="LEFT">timing, geography, impacts, damage</TD></TR>
+      <TR><TD ALIGN="LEFT">narratives and event attributes</TD></TR>
+    </TABLE>>];
+  fatalities [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9A3412">
+      <TR><TD BGCOLOR="#9A3412"><FONT COLOR="white"><B>fatalities</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> fatality_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> event_id</TD></TR>
+      <TR><TD ALIGN="LEFT">person attributes and location</TD></TR>
+    </TABLE>>];
+  event_locations [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#9A3412">
+      <TR><TD BGCOLOR="#9A3412"><FONT COLOR="white"><B>event_locations</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK/FK</B> event_id</TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> location_index</TD></TR>
+      <TR><TD ALIGN="LEFT">place, range, azimuth, coordinates</TD></TR>
+    </TABLE>>];
+
+  states -> events [dir=both, arrowtail=tee, arrowhead=crow];
+  event_types -> events [dir=both, arrowtail=tee, arrowhead=crow];
+  episodes -> events [dir=both, arrowtail=tee, arrowhead=crow];
+  events -> fatalities [dir=both, arrowtail=tee, arrowhead=crow];
+  events -> event_locations [dir=both, arrowtail=tee, arrowhead=crow];
+}
