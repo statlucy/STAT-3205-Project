@@ -1,0 +1,7 @@
+Query: SELECT event_id, begin_datetime FROM events WHERE state_name = 'TEXAS' AND event_type = 'Tornado'
+
+Before index:
+(2, 0, 0, 'SCAN events')
+
+After idx_events_state_type:
+(3, 0, 0, 'SEARCH events USING INDEX idx_events_state_type (state_name=? AND event_type=?)')
